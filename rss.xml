@@ -8,7 +8,7 @@
     <managingEditor>kapiluthra@gmail.com (Kapil Uthra)</managingEditor>
     <atom:link href="https://kapiluthra.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>https://kapiluthra.github.io/og-image.svg</url>
+      <url>https://kapiluthra.github.io/og-image.png</url>
       <title>Kapil Uthra — Blog</title>
       <link>https://kapiluthra.github.io/blog.html</link>
     </image>
@@ -25,7 +25,7 @@
     <item>
       <title>GraphRAG on OpenText: Building a Knowledge Graph from Your Content Repository</title>
       <link>https://kapiluthra.github.io/blog-graphrag-opentext.html</link>
-      <description>Flat vector search hits a ceiling when queries require multi-hop reasoning. GraphRAG uses the relationships already embedded in your ECM structure to answer questions that semantic search can't touch.</description>
+      <description>Flat vector search hits a ceiling when queries require multi-hop reasoning. GraphRAG uses the relationships already embedded in your ECM structure — containment, authorship, approvals, categories — to answer questions that semantic search can't touch.</description>
       <pubDate>Wed, 03 Jun 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-graphrag-opentext.html</guid>
       <category>tutorials</category>
@@ -34,25 +34,70 @@
     <item>
       <title>ACL-Aware RAG: Why Your Enterprise AI Must Respect Document Permissions</title>
       <link>https://kapiluthra.github.io/blog-acl-aware-rag.html</link>
-      <description>Naive RAG ignores ACLs and leaks confidential documents across user queries. The architecture for pre-retrieval filtering with a two-tier permission cache, and why post-retrieval filtering is dangerous.</description>
+      <description>Naive RAG ignores ACLs and leaks confidential documents across user queries. This is the #1 enterprise AI adoption blocker. Here's the architecture — pre-retrieval filtering with a two-tier permission cache — and why post-retrieval filtering is dangerous.</description>
       <pubDate>Tue, 02 Jun 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-acl-aware-rag.html</guid>
       <category>tutorials</category>
     </item>
 
     <item>
-      <title>OTDS SSO Deep Dive: The Authentication Layer Most xECM Implementations Get Wrong</title>
-      <link>https://kapiluthra.github.io/blog-otds-sso-deep-dive.html</link>
-      <description>OTCSTicket vs OTDS federation, user partition pitfalls, the login-attribute mapping trap, and why co-locating OTDS with Content Server causes intermittent auth failures under load.</description>
-      <pubDate>Sun, 01 Jun 2026 00:00:00 +0000</pubDate>
-      <guid>https://kapiluthra.github.io/blog-otds-sso-deep-dive.html</guid>
+      <title>One Metric to Know If Your OpenText RAG Is Working</title>
+      <link>https://kapiluthra.github.io/blog-rag-eval-metrics.html</link>
+      <description>Most OpenText RAG pipelines go to production with zero evaluation. Start with context precision — the fastest signal that retrieval is broken — and run it per user cohort to catch ACL inconsistencies before a compliance review does.</description>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://kapiluthra.github.io/blog-rag-eval-metrics.html</guid>
+      <category>tutorials</category>
+    </item>
+
+    <item>
+      <title>ACL Enforcement in OpenText RAG: Protecting Both Retrieval Paths</title>
+      <link>https://kapiluthra.github.io/blog-rag-acl-query-time.html</link>
+      <description>Hybrid search means two retrieval paths — vector and keyword. A VP with a million documents breaks naive node_id filtering on either one. The fix: store acl_group_id in both stores, filter on group sets, merge with RRF, then re-verify top-k.</description>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://kapiluthra.github.io/blog-rag-acl-query-time.html</guid>
+      <category>tutorials</category>
+    </item>
+
+    <item>
+      <title>Why You Need a Retrieval Cache in Your OpenText RAG Pipeline</title>
+      <link>https://kapiluthra.github.io/blog-rag-retrieval-cache.html</link>
+      <description>30–50% of enterprise RAG queries repeat within hours. Your pipeline recomputes embeddings, re-searches vectors, and re-fetches from OTCS every time. A retrieval cache keyed on semantic embedding hash cuts that from 2.4 seconds to 45ms — and the implementation starts at 20 lines.</description>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://kapiluthra.github.io/blog-rag-retrieval-cache.html</guid>
+      <category>tutorials</category>
+    </item>
+
+    <item>
+      <title>Node ID Preservation: The Link Back to OpenText That Most RAG Pipelines Break</title>
+      <link>https://kapiluthra.github.io/blog-rag-node-id-preservation.html</link>
+      <description>RAG without source traceability is a confidence machine with broken citations. In OpenText, every document has a stable node ID — and your pipeline needs to carry it from index to answer. The four places it gets lost, and the pattern that keeps it intact.</description>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://kapiluthra.github.io/blog-rag-node-id-preservation.html</guid>
+      <category>tutorials</category>
+    </item>
+
+    <item>
+      <title>What to Index from OpenText Content Server — and What to Leave Out</title>
+      <link>https://kapiluthra.github.io/blog-rag-metadata-indexing.html</link>
+      <description>Indexing all OTCS metadata bloats your vector store and adds noise. Here's a field-by-field breakdown of what actually improves retrieval quality — and why the category attribute is the hidden gem most RAG implementations ignore.</description>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://kapiluthra.github.io/blog-rag-metadata-indexing.html</guid>
+      <category>tutorials</category>
+    </item>
+
+    <item>
+      <title>Why Vector-Only Search Fails in Enterprise ECM — and How Hybrid Search Fixes It</title>
+      <link>https://kapiluthra.github.io/blog-rag-hybrid-search.html</link>
+      <description>Embeddings miss the queries that matter most in enterprise: exact part numbers, policy codes, document IDs. Here's how to pair OTCS full-text search (BM25) with semantic vector retrieval using Reciprocal Rank Fusion — and when to weight each leg.</description>
+      <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
+      <guid>https://kapiluthra.github.io/blog-rag-hybrid-search.html</guid>
       <category>tutorials</category>
     </item>
 
     <item>
       <title>From RAG to Agents: Building a Tool-Calling LLM over OpenText Content Server</title>
       <link>https://kapiluthra.github.io/blog-ecm-agents.html</link>
-      <description>How to wrap OTCS operations as LangChain tools, build a ReAct agent that decides what to search, and handle the ACL enforcement and prompt injection risks that make enterprise agents different from demos.</description>
+      <description>How to wrap OTCS operations as LangChain tools, build a ReAct agent that decides what to search, and handle the ACL enforcement and prompt injection risks that make enterprise agents genuinely different from demos.</description>
       <pubDate>Thu, 01 May 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-ecm-agents.html</guid>
       <category>tutorials</category>
@@ -61,7 +106,7 @@
     <item>
       <title>RAG Evaluation with RAGAS: Measuring What Actually Matters on an Enterprise OTCS Corpus</title>
       <link>https://kapiluthra.github.io/blog-rag-evaluation-ragas.html</link>
-      <description>How to generate ground truth, run faithfulness/relevancy/recall metrics, and use scores to make concrete pipeline improvements — with baseline numbers from a real 500-document OTCS corpus.</description>
+      <description>How to generate ground truth, run faithfulness/relevancy/recall metrics, and use scores to make concrete pipeline improvements. With baseline numbers from a real 500-document OTCS corpus.</description>
       <pubDate>Thu, 01 May 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-rag-evaluation-ragas.html</guid>
       <category>tutorials</category>
@@ -79,14 +124,14 @@
     <item>
       <title>Building a Production RAG Pipeline for OpenText Content Server</title>
       <link>https://kapiluthra.github.io/blog-rag-opentext-pipeline.html</link>
-      <description>End-to-end walkthrough: OTCSTicket auth, document discovery, parent-child chunking, ChromaDB ingestion, and hybrid retrieval with RRF reranking. Written from real production experience.</description>
+      <description>End-to-end walkthrough: authentication, document discovery, parent-child chunking, vector ingestion, and hybrid retrieval with RRF reranking. Written from real production experience on an enterprise OTCS corpus.</description>
       <pubDate>Wed, 01 Apr 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-rag-opentext-pipeline.html</guid>
       <category>tutorials</category>
     </item>
 
     <item>
-      <title>How I Debugged 150M Document Download Failures in cs_client.py</title>
+      <title>Two cs_client.py Bugs That Silently Emptied My RAG Vector Store</title>
       <link>https://kapiluthra.github.io/blog-cs-client-debugging.html</link>
       <description>The container flag vs node_type trap, the results vs data key mismatch, and the diagnostic scripts that finally cracked it. Two days, two bugs, one fix each.</description>
       <pubDate>Sat, 01 Mar 2026 00:00:00 +0000</pubDate>
@@ -97,7 +142,7 @@
     <item>
       <title>Clean Architecture in Enterprise ECM: What Actually Works</title>
       <link>https://kapiluthra.github.io/blog-ecm-architecture.html</link>
-      <description>After 13 years of ECM projects, opinions on abstraction layers, LlamaIndex vs roll-your-own, vendor lock-in, and when to build vs buy.</description>
+      <description>After 14 years of ECM projects I have opinions. On abstraction layers, on vendor lock-in, and on when to build vs buy. These are the ones I'd argue for at 11pm before a go-live.</description>
       <pubDate>Sat, 01 Mar 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-ecm-architecture.html</guid>
       <category>opinion</category>
@@ -106,7 +151,7 @@
     <item>
       <title>xECM for SAP: Architecture Patterns That Actually Work</title>
       <link>https://kapiluthra.github.io/blog-xecm-sap-patterns.html</link>
-      <description>After 10+ xECM for SAP engagements — pharma, manufacturing, chemicals — here are the patterns that hold up and the anti-patterns I keep seeing repeated.</description>
+      <description>After 10+ xECM for SAP engagements — pharma, manufacturing, chemicals — here are the patterns that hold up under production load and the anti-patterns I keep seeing repeated.</description>
       <pubDate>Sun, 01 Feb 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-xecm-sap-patterns.html</guid>
       <category>tutorials</category>
@@ -115,16 +160,16 @@
     <item>
       <title>Zero-Downtime ECM Upgrades: Lessons from KSA, Brazil, and Finland</title>
       <link>https://kapiluthra.github.io/blog-zero-downtime-ecm-upgrades.html</link>
-      <description>How to plan and execute OpenText Content Server major version upgrades with minimal outage windows — including the 90% outage reduction at SCG USA.</description>
+      <description>How to plan and execute OpenText Content Server major version upgrades with minimal outage windows — including the 90% outage reduction for a US manufacturing client and a GxP-constrained Finnish pharmaceutical upgrade.</description>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-zero-downtime-ecm-upgrades.html</guid>
       <category>projects</category>
     </item>
 
     <item>
-      <title>Migrating 150M Documents to Kubernetes-Native Content Server</title>
+      <title>Migrating 150M Documents into OpenText Content Server</title>
       <link>https://kapiluthra.github.io/blog-150m-migration.html</link>
-      <description>Architecture, tooling, and hard lessons from the Securex Belgium engagement: moving 150M documents from a legacy ECM system into a cloud-native OTCS deployment, with zero data loss.</description>
+      <description>Architecture, tooling, and hard lessons from a Belgian HR services engagement: moving 150M documents from a legacy ECM at end-of-life into a fresh OpenText Content Server deployment, with zero data loss.</description>
       <pubDate>Mon, 01 Dec 2025 00:00:00 +0000</pubDate>
       <guid>https://kapiluthra.github.io/blog-150m-migration.html</guid>
       <category>projects</category>

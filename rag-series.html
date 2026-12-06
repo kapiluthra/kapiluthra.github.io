@@ -15,127 +15,42 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #090c12; --bg-2: #0d1117; --bg-3: #13191f;
-  --border: #21262d; --border-2: #30363d;
-  --text: #f0ede8; --text-2: #8d96a3; --text-3: #424b57;
-  --amber: #e2b348; --amber-dim: #9b7735; --amber-glow: rgba(226,179,72,0.12);
-  --mono: 'JetBrains Mono', 'Courier New', monospace;
-  --serif: 'Crimson Pro', Georgia, serif;
-  --green: #4ec97b; --blue: #5b9cf6;
-}
-html { scroll-behavior: smooth; }
-body { font-family: var(--mono); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; background-image: radial-gradient(ellipse at 15% 40%, rgba(226,179,72,0.05) 0%, transparent 55%), radial-gradient(ellipse at 85% 10%, rgba(100,160,255,0.03) 0%, transparent 50%); }
-a { color: var(--amber); text-decoration: none; transition: opacity 0.15s; }
-a:hover { opacity: 0.75; }
-body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; z-index: 9999; }
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--border); background: rgba(9,12,18,0.95); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 52px; }
-.nav-logo { font-size: 13px; font-weight: 500; color: var(--amber); }
-.nav-logo span { color: var(--text-2); font-weight: 300; }
-.nav-links { display: flex; list-style: none; }
-.nav-links a { font-size: 12px; color: var(--text-2); padding: 0 1rem; height: 52px; display: flex; align-items: center; border-left: 1px solid transparent; border-right: 1px solid transparent; transition: all 0.15s; letter-spacing: 0.04em; }
-.nav-links a:hover { color: var(--text); background: var(--bg-2); border-color: var(--border); opacity: 1; }
-.nav-hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 6px; margin-right: -6px; }
-.nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--text-2); transition: all 0.2s ease; transform-origin: center; }
-.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.nav-drawer { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(9,12,18,0.98); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); z-index: 99; padding: 0.5rem 0; }
-.nav-drawer.open { display: block; }
-.nav-drawer a { display: block; padding: 0.75rem 1.5rem; font-size: 13px; color: var(--text-2); letter-spacing: 0.04em; border-bottom: 1px solid var(--border); transition: color 0.15s, background 0.15s; }
-.nav-drawer a:last-child { border-bottom: none; }
-.nav-drawer a:hover { color: var(--amber); background: var(--bg-2); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 88px 2.5rem 6rem; }
-.series-header { margin-bottom: 3.5rem; }
-.series-eyebrow { font-size: 10px; color: var(--amber); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
-.series-title { font-family: var(--serif); font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 600; color: var(--text); line-height: 1.15; margin-bottom: 1rem; }
-.series-desc { font-family: var(--serif); font-size: 1.15rem; color: var(--text-2); line-height: 1.8; max-width: 600px; }
-.series-meta { margin-top: 1.5rem; font-size: 11px; color: var(--text-3); display: flex; gap: 1.5rem; flex-wrap: wrap; }
-.series-meta span { color: var(--amber-dim); }
-.articles { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 4rem; }
-.article-card { background: var(--bg); display: grid; grid-template-columns: 56px 1fr; }
-.article-num { background: var(--bg-2); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: var(--border-2); border-right: 1px solid var(--border); font-family: var(--mono); padding: 2rem 0; }
-.article-card:hover .article-num { color: var(--amber-dim); }
-.article-card-body { padding: 1.75rem 2rem; transition: background 0.15s; }
-.article-card:hover .article-card-body { background: var(--bg-2); }
-.article-card-cat { font-size: 10px; color: var(--amber); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
-.article-card-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 0.6rem; }
-.article-card-title a { color: var(--text); }
-.article-card-title a:hover { color: var(--amber); opacity: 1; }
-.article-card-desc { font-family: var(--serif); font-size: 1rem; color: var(--text-2); line-height: 1.7; margin-bottom: 0.75rem; }
-.article-card-meta { font-size: 11px; color: var(--text-3); display: flex; gap: 1rem; flex-wrap: wrap; }
-.article-card-meta a { color: var(--amber); font-size: 11px; }
-.series-prereq { border: 1px solid var(--border-2); background: var(--bg-2); padding: 1.5rem 2rem; margin-bottom: 3rem; }
-.series-prereq h3 { font-size: 11px; color: var(--text-3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
-.prereq-item { display: flex; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-2); }
-.prereq-item:last-child { border-bottom: none; }
-.prereq-item a { color: var(--amber); }
-.prereq-check { color: var(--green); flex-shrink: 0; }
-.share-strip { border: 1px solid var(--border); padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-.share-strip p { font-size: 12px; color: var(--text-2); }
-.share-btn { font-family: var(--mono); font-size: 11px; color: var(--text-3); background: var(--bg-2); border: 1px solid var(--border-2); padding: 6px 14px; cursor: pointer; letter-spacing: 0.06em; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
-.share-btn:hover { color: var(--amber); border-color: var(--amber-dim); opacity: 1; }
-footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-3); }
-footer a { color: var(--text-3); }
-footer a:hover { color: var(--amber); opacity: 1; }
-@media (max-width: 640px) {
-  nav { padding: 0 1rem; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
-  .wrap { padding: 76px 1rem 4rem; }
-  .article-card { grid-template-columns: 40px 1fr; }
-  .article-card-body { padding: 1.25rem; }
-  .article-num { font-size: 16px; }
-  footer { padding: 1.5rem; }
-}
-
-@media (prefers-color-scheme: light) {
-  :root { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-  body { background-image:none !important; }
-  body::before { display:none; }
-}
-html[data-theme="light"] { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-html[data-theme="light"] body { background-image:none !important; }
-html[data-theme="light"] nav { background: rgba(245,242,236,0.95); }
-html[data-theme="light"] .nav-drawer { background: rgba(245,242,236,0.98); }
-html[data-theme="light"] body::before { display:none; }
-html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#21262d;--border-2:#30363d;--text:#f0ede8;--text-2:#8d96a3;--text-3:#424b57;--amber:#e2b348;--amber-dim:#9b7735;--amber-glow:rgba(226,179,72,0.12);--green:#4ec97b;--blue:#5b9cf6;--red:#e06c75; }
-.theme-btn { background:none; border:1px solid var(--border); color:var(--text-2); font-size:13px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.15s; padding:0; flex-shrink:0; line-height:1; }
-.theme-btn:hover { color:var(--amber); border-color:var(--amber-dim); }</style>
-<script>(function(){var t=localStorage.getItem("ku-theme")||"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("ku-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://kapiluthra.github.io/rag-series.html">
 </head>
 <body>
 
 <nav>
-  <a href="index.html" class="nav-logo">kapil<span>.uthra</span></a>
+  <a class="nav-logo" href="index.html">Kapil Uthra</a>
   <ul class="nav-links">
-    <li><a href="index.html">~/home</a></li>
-    <li><a href="about.html">~/about</a></li>
-    <li><a href="portfolio.html">~/portfolio</a></li>
-    <li><a href="blog.html">~/blog</a></li>
-    <li><a href="contact.html">~/contact</a></li>
+    <li><a href="rag-series.html" class="active" aria-current="page">Start here</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="now.html">Now</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
-  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+  <button class="nav-hamburger" id="nav-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-drawer" id="nav-drawer">
-  <a href="index.html">~/home</a>
-  <a href="about.html">~/about</a>
-  <a href="portfolio.html">~/portfolio</a>
-  <a href="blog.html">~/blog</a>
-  <a href="contact.html">~/contact</a>
+  <a href="rag-series.html" class="active" aria-current="page">Start here</a>
+  <a href="blog.html">Blog</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Resume</a>
+  <a href="now.html">Now</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <main class="wrap">
 
   <div class="series-header">
-    <div class="series-eyebrow">Article Series</div>
+    <div class="series-eyebrow">Start here · Article series</div>
     <h1 class="series-title">Enterprise RAG on OpenText ECM</h1>
     <p class="series-desc">Three deep dives into production-grade RAG on enterprise content management systems — written from real implementation experience. Covers the three problems that kill most enterprise AI projects before they ship.</p>
     <div class="series-meta">
@@ -143,10 +58,17 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
       <div>·</div>
       <div>~37 min total</div>
       <div>·</div>
-      <div>July 2026</div>
+      <div>June 2026</div>
       <div>·</div>
       <div><span>Kapil Uthra</span></div>
     </div>
+  </div>
+
+  <div class="series-prereq">
+    <h3>New to enterprise content management? Start with the foundations</h3>
+    <div class="prereq-item"><span class="prereq-check">→</span><span><a href="blog-ecm-architecture.html">Clean Architecture in Enterprise ECM: What Actually Works</a>: how ECM platforms are put together, and what holds up in practice.</span></div>
+    <div class="prereq-item"><span class="prereq-check">→</span><span><a href="blog-150m-migration.html">Migrating 150M Documents into OpenText Content Server</a>: what a large migration really involves.</span></div>
+    <div class="prereq-item"><span class="prereq-check">→</span><span><a href="blog-zero-downtime-ecm-upgrades.html">Zero-Downtime ECM Upgrades</a>: lessons from upgrades in KSA, Brazil and Finland.</span></div>
   </div>
 
   <div class="series-prereq">
@@ -213,48 +135,17 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
 
   <div class="share-strip">
     <p>Found this series useful? Share it with someone building enterprise AI.</p>
-    <a class="share-btn" id="share-li" href="#" target="_blank" rel="noopener">&#xf08c; Share on LinkedIn</a>
+    <a class="share-btn" id="share-li" href="#" target="_blank" rel="noopener">Share on LinkedIn</a>
     <button class="share-btn" id="copy-link">⧉ Copy link</button>
   </div>
 
 </main>
 
 <footer>
-  <span>© 2026 Kapil Uthra</span>
-  <div style="display:flex;gap:1.5rem;">
-    <a href="https://linkedin.com/in/kapiluthra" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="blog.html">All articles</a>
-    <a href="rss.xml">RSS</a>
-  </div>
+  <span>© 2026 Kapil Uthra · Solutions Architect, Denmark</span>
+  <span class="footer-links"><a href="https://www.linkedin.com/in/kapiluthra" rel="noopener">LinkedIn</a><a href="https://github.com/kapiluthra" rel="noopener">GitHub</a><a href="https://dev.to/kapiluthra" rel="noopener">dev.to</a><a href="rss.xml">RSS</a></span>
 </footer>
 
-<script>
-(function(){
-  var btn = document.getElementById('hamburger');
-  var drawer = document.getElementById('nav-drawer');
-  btn.addEventListener('click', function(){
-    btn.classList.toggle('open');
-    drawer.classList.toggle('open');
-  });
-
-  var pageUrl = 'https://kapiluthra.github.io/rag-series.html';
-  var liBtn = document.getElementById('share-li');
-  liBtn.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(pageUrl);
-
-  document.getElementById('copy-link').addEventListener('click', function(){
-    navigator.clipboard.writeText(pageUrl).then(function(){
-      var b = document.getElementById('copy-link');
-      b.textContent = '✓ Copied!';
-      setTimeout(function(){ b.textContent = '⧉ Copy link'; }, 2000);
-    });
-  });
-})();
-</script>
-<script>
-(function(){var b=document.getElementById("theme-btn");if(!b)return;b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"◑":"◐";b.addEventListener("click",function(){var n=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",n);localStorage.setItem("ku-theme",n);b.textContent=n==="light"?"◑":"◐";});})();
-</script>
-
-<!-- GoatCounter analytics — privacy-friendly, no cookies. Replace YOURCODE with your goatcounter.com site code. -->
-<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>

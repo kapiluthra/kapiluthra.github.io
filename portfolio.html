@@ -18,249 +18,36 @@
 <meta name="twitter:title" content="Portfolio — Kapil Uthra">
 <meta name="twitter:image" content="https://kapiluthra.github.io/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #090c12; --bg-2: #0d1117; --bg-3: #13191f;
-  --border: #21262d; --border-2: #30363d;
-  --text: #f0ede8; --text-2: #8d96a3; --text-3: #424b57;
-  --amber: #e2b348; --amber-dim: #9b7735; --amber-glow: rgba(226,179,72,0.12);
-  --green: #4ec97b; --green-dim: rgba(78,201,123,0.08);
-  --mono: 'JetBrains Mono', 'Courier New', monospace;
-  --serif: 'Crimson Pro', Georgia, serif;
-}
-html { scroll-behavior: smooth; }
-body { font-family: var(--mono); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; background-image: radial-gradient(ellipse at 15% 40%, rgba(226,179,72,0.05) 0%, transparent 55%), radial-gradient(ellipse at 85% 10%, rgba(100,160,255,0.03) 0%, transparent 50%); }
-a { color: var(--amber); text-decoration: none; transition: opacity 0.15s; }
-a:hover { opacity: 0.75; }
-body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; z-index: 9999; }
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--border); background: rgba(9,12,18,0.95); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 52px; }
-.nav-logo { font-size: 13px; font-weight: 500; color: var(--amber); }
-.nav-logo span { color: var(--text-2); font-weight: 300; }
-.nav-links { display: flex; list-style: none; }
-.nav-links a { font-size: 12px; color: var(--text-2); padding: 0 1rem; height: 52px; display: flex; align-items: center; border-left: 1px solid transparent; border-right: 1px solid transparent; transition: all 0.15s; letter-spacing: 0.04em; }
-.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg-2); border-color: var(--border); opacity: 1; }
-.page { max-width: 900px; margin: 0 auto; padding: 88px 2.5rem 6rem; }
-.page-header { margin-bottom: 3rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
-.page-header h1 { font-size: 1.3rem; font-weight: 500; color: var(--text); }
-.page-header h1::before { content: '> '; color: var(--amber); }
-.page-header p { margin-top: 0.4rem; font-size: 13px; color: var(--text-2); }
-.anchor-tabs { display: flex; margin-bottom: 3rem; border: 1px solid var(--border); width: fit-content; flex-wrap: wrap; }
-.anchor-tabs a { font-size: 12px; color: var(--text-2); padding: 0.5rem 1.25rem; border-right: 1px solid var(--border); letter-spacing: 0.04em; transition: all 0.15s; }
-.anchor-tabs a:last-child { border-right: none; }
-.anchor-tabs a:hover { color: var(--text); background: var(--bg-2); opacity: 1; }
-.section { margin-bottom: 5rem; }
-.section-title { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.75rem; }
-.section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-.section-desc { font-size: 12px; color: var(--text-3); margin-bottom: 2rem; }
-
-/* PROJECT CARDS */
-.project-card { border: 1px solid var(--border); margin-bottom: 1px; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; border-left: 2px solid transparent; }
-.project-card:hover { border-color: var(--border-2); border-left-color: var(--amber-dim); background: linear-gradient(90deg, rgba(226,179,72,0.04) 0%, var(--bg-2) 30%); box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
-.project-inner { padding: 1.5rem; }
-.project-path { font-size: 11px; color: var(--amber); letter-spacing: 0.04em; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-.project-path .note { color: var(--text-3); font-size: 10px; }
-.project-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
-.project-desc { font-size: 12px; color: var(--text-2); line-height: 1.65; margin-bottom: 0.75rem; }
-.proj-result { font-size: 11px; color: var(--amber-dim); margin-bottom: 1rem; letter-spacing: 0.02em; }
-.proj-result span { color: var(--amber); font-weight: 500; }
-.project-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1rem; }
-.tag { font-size: 10px; color: var(--text-2); background: var(--bg-3); border: 1px solid var(--border-2); padding: 2px 8px; letter-spacing: 0.04em; }
-.tag.highlight { color: var(--amber); border-color: var(--amber-dim); background: var(--amber-glow); }
-.project-links { display: flex; gap: 0; flex-wrap: wrap; }
-.proj-link { font-size: 11px; color: var(--text-3); border: 1px solid var(--border); padding: 0.3rem 0.9rem; border-right: none; letter-spacing: 0.06em; transition: all 0.15s; display: inline-flex; align-items: center; gap: 0.4rem; }
-.proj-link:last-child { border-right: 1px solid var(--border); }
-.proj-link:hover { color: var(--amber); background: var(--amber-glow); opacity: 1; }
-.proj-link.gh:hover { color: var(--green); background: var(--green-dim); border-color: rgba(78,201,123,0.3); }
-
-/* CURRENTLY BUILDING */
-.building-card { border: 1px dashed var(--amber-dim); padding: 1.5rem; background: var(--amber-glow); margin-bottom: 1px; }
-.building-label { font-size: 9px; color: var(--amber); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
-.building-label::before { content: ''; width: 6px; height: 6px; background: var(--amber); border-radius: 50%; animation: pulse 2s ease infinite; flex-shrink: 0; }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
-.building-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 0.3rem; }
-.building-desc { font-size: 12px; color: var(--text-2); }
-
-/* CASE STUDIES */
-.case-study { border: 1px solid var(--border); margin-bottom: 2px; }
-.cs-header { padding: 1.5rem 1.75rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; cursor: pointer; user-select: none; transition: background 0.15s; }
-.cs-header:hover { background: var(--bg-2); }
-.cs-header-left { flex: 1; }
-.cs-path { font-size: 10px; color: var(--amber); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.35rem; }
-.cs-title { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.35; margin-bottom: 0.4rem; }
-.cs-meta { font-size: 11px; color: var(--text-3); display: flex; gap: 1rem; flex-wrap: wrap; }
-.cs-meta .result { color: var(--green); }
-.cs-toggle { font-size: 20px; color: var(--text-3); flex-shrink: 0; line-height: 1; transition: transform 0.2s; margin-top: 2px; }
-.case-study.open .cs-toggle { transform: rotate(45deg); color: var(--amber); }
-.cs-body { display: none; padding: 1.75rem; border-top: 1px solid var(--border); background: var(--bg-2); }
-.case-study.open .cs-body { display: block; }
-.cs-metrics { display: flex; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-bottom: 2rem; }
-.cs-metric { flex: 1; background: var(--bg-3); padding: 1rem; text-align: center; }
-.cs-metric-num { font-size: 1.3rem; font-weight: 700; color: var(--amber); line-height: 1; margin-bottom: 0.25rem; letter-spacing: -0.02em; }
-.cs-metric-label { font-size: 9px; color: var(--text-3); letter-spacing: 0.08em; text-transform: uppercase; }
-.cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.75rem; }
-.cs-block-title { font-size: 10px; color: var(--text-3); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem; }
-.cs-block-content { font-family: var(--serif); font-size: 1rem; color: var(--text-2); line-height: 1.75; }
-.cs-block-content strong { color: var(--text); font-weight: 600; }
-.cs-stack { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1.5rem; }
-.cs-read-more { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 11px; color: var(--amber); border: 1px solid var(--amber-dim); padding: 0.4rem 1rem; transition: background 0.15s; letter-spacing: 0.06em; }
-.cs-read-more:hover { background: var(--amber-glow); opacity: 1; }
-
-/* ARTICLES */
-.article-item { display: flex; align-items: flex-start; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
-.article-item:last-child { border-bottom: none; }
-.article-num { font-size: 11px; color: var(--text-3); min-width: 28px; margin-top: 2px; }
-.article-body { flex: 1; }
-.article-title { font-size: 13px; color: var(--text); font-weight: 500; margin-bottom: 0.25rem; }
-.article-title a { color: var(--text); }
-.article-title a:hover { color: var(--amber); opacity: 1; }
-.article-meta { font-size: 11px; color: var(--text-3); display: flex; gap: 0.75rem; flex-wrap: wrap; }
-
-footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-3); }
-footer a { color: var(--text-3); }
-footer a:hover { color: var(--amber); opacity: 1; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.fade-in { animation: fadeIn 0.5s ease both; }
-
-@media (max-width: 660px) {
-  nav { padding: 0 1rem; }
-  .nav-links a { padding: 0 0.5rem; font-size: 11px; }
-  .page { padding: 76px 1.25rem 4rem; }
-  .cs-grid { grid-template-columns: 1fr; }
-  .cs-metrics { flex-wrap: wrap; }
-  .cs-metric { min-width: calc(50% - 1px); }
-  footer { padding: 1.5rem; flex-direction: column; gap: 0.4rem; }
-
-  .cs-metrics { flex-wrap: wrap; }
-  .cs-metric { min-width: calc(50% - 1px); flex: none; }
-  .cs-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .cs-header { padding: 1.25rem; }
-  .cs-body { padding: 1.25rem; }
-}
-/* ── MOBILE NAV ── */
-.nav-hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  margin-right: -6px;
-}
-.nav-hamburger span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--text-2);
-  transition: all 0.2s ease;
-  transform-origin: center;
-}
-.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
-.nav-drawer {
-  display: none;
-  position: fixed;
-  top: 52px;
-  left: 0;
-  right: 0;
-  background: rgba(9,12,18,0.98);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  z-index: 99;
-  padding: 0.5rem 0;
-}
-.nav-drawer.open { display: block; }
-.nav-drawer a {
-  display: block;
-  padding: 0.75rem 1.5rem;
-  font-size: 13px;
-  color: var(--text-2);
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid var(--border);
-  transition: color 0.15s, background 0.15s;
-}
-.nav-drawer a:last-child { border-bottom: none; }
-.nav-drawer a:hover, .nav-drawer a.active { color: var(--amber); background: var(--bg-2); }
-
-/* ── COPY BUTTON ── */
-.codeblock-wrap { position: relative; }
-.copy-btn {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text-3);
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  padding: 2px 8px;
-  cursor: pointer;
-  letter-spacing: 0.06em;
-  transition: all 0.15s;
-  z-index: 2;
-}
-.copy-btn:hover { color: var(--amber); border-color: var(--amber-dim); }
-.copy-btn.copied { color: #4ec97b; border-color: rgba(78,201,123,0.4); }
-
-/* ── READING PROGRESS ── */
-#reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  background: var(--amber);
-  width: 0%;
-  z-index: 200;
-  transition: width 0.1s linear;
-}
-
-@media (max-width: 640px) {
-  .nav-links { display: none !important; }
-  .nav-hamburger { display: flex; }
-}
-
-@media (prefers-color-scheme: light) {
-  :root { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-  body { background-image:none !important; }
-  body::before { display:none; }
-}
-html[data-theme="light"] { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-html[data-theme="light"] body { background-image:none !important; }
-html[data-theme="light"] nav { background: rgba(245,242,236,0.95); }
-html[data-theme="light"] .nav-drawer { background: rgba(245,242,236,0.98); }
-html[data-theme="light"] body::before { display:none; }
-html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#21262d;--border-2:#30363d;--text:#f0ede8;--text-2:#8d96a3;--text-3:#424b57;--amber:#e2b348;--amber-dim:#9b7735;--amber-glow:rgba(226,179,72,0.12);--green:#4ec97b;--blue:#5b9cf6;--red:#e06c75; }
-.theme-btn { background:none; border:1px solid var(--border); color:var(--text-2); font-size:13px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.15s; padding:0; flex-shrink:0; line-height:1; }
-.theme-btn:hover { color:var(--amber); border-color:var(--amber-dim); }</style>
-<script>(function(){var t=localStorage.getItem("ku-theme")||"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("ku-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://kapiluthra.github.io/portfolio.html">
 </head>
 <body>
 
 <nav>
-  <div class="nav-logo">kapil<span>.uthra</span></div>
+  <a class="nav-logo" href="index.html">Kapil Uthra</a>
   <ul class="nav-links">
-    <li><a href="index.html">home</a></li>
-    <li><a href="about.html">about</a></li>
-    <li><a href="resume.html">resume</a></li>
-    <li><a href="portfolio.html" class="active">portfolio</a></li>
-    <li><a href="blog.html">blog</a></li>
-    <li><a href="contact.html">contact</a></li>
+    <li><a href="rag-series.html">Start here</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="now.html">Now</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
-  <button class="nav-hamburger" id="nav-btn" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+  <button class="nav-hamburger" id="nav-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-drawer" id="nav-drawer">
-  <a href="index.html">home</a>
-  <a href="about.html">about</a>
-  <a href="resume.html">resume</a>
-  <a href="portfolio.html" class="active">portfolio</a>
-  <a href="blog.html">blog</a>
-  <a href="contact.html">contact</a>
+  <a href="rag-series.html">Start here</a>
+  <a href="blog.html">Blog</a>
+  <a href="portfolio.html" class="active" aria-current="page">Portfolio</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Resume</a>
+  <a href="now.html">Now</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <div class="page">
@@ -282,19 +69,22 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
     <div class="section-title">Personal Projects</div>
     <div class="section-desc">Things I build to learn, experiment, and push enterprise tech forward.</div>
 
-    <!-- Currently building -->
+    <!-- ECM agents: write-up on top of the open-source RAG demo -->
     <div class="building-card">
-      <div class="building-label">Active — in progress</div>
-      <div class="building-title">ECM Query Agent — Agentic Natural Language Interface over OpenText CS</div>
-      <div class="building-desc">Tool-calling LLM layer on top of the OTCS RAG pipeline. Users query in plain English; the agent decides which OTCS nodes to search, retrieves chunks with ACL enforcement, and returns cited answers — using a hybrid retrieval stack with LangChain tool-calling.</div>
+      <div class="building-label">Exploration · write-up</div>
+      <div class="building-title">ECM Query Agent: tool-calling LLM over OpenText Content Server</div>
+      <div class="building-desc">A tool-calling layer on top of the OTCS RAG pipeline: users ask in plain English, the agent decides which nodes to search, retrieves chunks with ACL enforcement and returns cited answers. The design and code walkthrough are in the article; the retrieval stack it builds on is open source.</div>
+      <div class="project-links" style="margin-top:1rem">
+        <a href="blog-ecm-agents.html" class="proj-link">→ Agent write-up</a>
+        <a href="https://github.com/kapiluthra/otcs-rag-demo" target="_blank" rel="noopener" class="proj-link gh">⌥ Retrieval stack on GitHub</a>
+      </div>
     </div>
 
     <!-- RAG Pipeline -->
     <div class="project-card">
       <div class="project-inner">
         <div class="project-path">
-          ~/projects/otcs-rag-pipeline
-          <span class="note">— sanitised demo scaffold on GitHub</span>
+          Open source <span class="note">· sanitised demo scaffold on GitHub</span>
         </div>
         <div class="project-title">OpenText Content Server RAG Pipeline</div>
         <div class="project-desc">
@@ -320,10 +110,32 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
       </div>
     </div>
 
+    <!-- RAGAS evaluation harness -->
+    <div class="project-card">
+      <div class="project-inner">
+        <div class="project-path">Open source</div>
+        <div class="project-title">RAGAS Evaluation Harness for OpenText RAG</div>
+        <div class="project-desc">
+          Generates a ground-truth Q&amp;A dataset from your Content Server corpus, runs your RAG pipeline on each question, scores the answers with RAGAS metrics (faithfulness, answer relevancy, context recall, context precision) and writes an HTML report.
+        </div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">RAGAS</span>
+          <span class="tag">Evaluation</span>
+          <span class="tag">OpenText Content Server</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/kapiluthra/otcs-ragas-eval" target="_blank" rel="noopener" class="proj-link gh">⌥ GitHub</a>
+          <a href="blog-rag-evaluation-ragas.html" class="proj-link">→ Evaluation write-up</a>
+          <a href="blog-rag-eval-metrics.html" class="proj-link">→ The one metric to watch</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Migration Toolkit -->
     <div class="project-card">
       <div class="project-inner">
-        <div class="project-path">~/projects/ecm-migration-toolkit <span class="note">— Turnpikes IP</span></div>
+        <div class="project-path">Turnpikes product</div>
         <div class="project-title">ECM Migration Toolkit — Product Manager + Architect</div>
         <div class="project-desc">
           Product-managed and architected the Turnpikes Migration Tool — the engine behind 100M+ document migrations into OpenText Content Server. Core capabilities: configurable metadata transformation pipelines, parallel stream processing with per-document PostgreSQL checkpointing, SHA-256 checksum verification, schema-agnostic source connectors. Used in production at a Belgian HR services firm (150M docs).
@@ -347,12 +159,12 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
     <!-- This site -->
     <div class="project-card">
       <div class="project-inner">
-        <div class="project-path">~/projects/kapiluthra.github.io</div>
+        <div class="project-path">This site</div>
         <div class="project-title">This Portfolio — Static Site + Technical Blog</div>
         <div class="project-desc">
-          Hand-coded static site (zero frameworks) hosted on GitHub Pages. Terminal aesthetic with JetBrains Mono + Crimson Pro. All article pages are self-contained HTML with custom syntax highlighting, architecture diagrams, and callout components built in plain CSS.
+          Hand-coded static site (zero frameworks, no build step) hosted on GitHub Pages. One shared stylesheet and script; articles use custom syntax highlighting, architecture diagrams and callout components built in plain CSS.
         </div>
-        <div class="proj-result">↑ <span>10+ technical articles</span> published · full RSS feed · sitemap · OG social cards</div>
+        <div class="proj-result">↑ <span>18 technical articles</span> published · full RSS feed · sitemap · OG social cards</div>
         <div class="project-tags">
           <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span><span class="tag">No frameworks</span>
         </div>
@@ -554,12 +366,8 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
 </div>
 
 <footer>
-  <span>$ © 2026 Kapil Uthra</span>
-  <span>
-    <a href="https://linkedin.com/in/kapiluthra" target="_blank">linkedin</a> ·
-    <a href="https://github.com/kapiluthra" target="_blank">github</a> ·
-    <a href="https://credly.com/users/kapil-uthra" target="_blank">credly</a>
-  </span>
+  <span>© 2026 Kapil Uthra · Solutions Architect, Denmark</span>
+  <span class="footer-links"><a href="https://www.linkedin.com/in/kapiluthra" rel="noopener">LinkedIn</a><a href="https://github.com/kapiluthra" rel="noopener">GitHub</a><a href="https://dev.to/kapiluthra" rel="noopener">dev.to</a><a href="rss.xml">RSS</a></span>
 </footer>
 
 <script>
@@ -569,60 +377,6 @@ function toggle(id) {
 </script>
 
 
-<script>
-function toggleNav() {
-  var btn = document.getElementById('nav-btn');
-  var drawer = document.getElementById('nav-drawer');
-  btn.classList.toggle('open');
-  drawer.classList.toggle('open');
-}
-document.addEventListener('click', function(e) {
-  var btn = document.getElementById('nav-btn');
-  var drawer = document.getElementById('nav-drawer');
-  if (btn && drawer && !btn.contains(e.target) && !drawer.contains(e.target)) {
-    btn.classList.remove('open');
-    drawer.classList.remove('open');
-  }
-});
-</script>
-
-<script>
-// Copy buttons on codeblocks
-document.querySelectorAll('.codeblock').forEach(function(block) {
-  var wrap = document.createElement('div');
-  wrap.className = 'codeblock-wrap';
-  block.parentNode.insertBefore(wrap, block);
-  wrap.appendChild(block);
-  var btn = document.createElement('button');
-  btn.className = 'copy-btn';
-  btn.textContent = 'copy';
-  btn.onclick = function() {
-    var pre = block.querySelector('pre');
-    var text = pre ? pre.innerText : block.innerText;
-    navigator.clipboard.writeText(text).then(function() {
-      btn.textContent = 'copied!';
-      btn.classList.add('copied');
-      setTimeout(function() { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 2000);
-    });
-  };
-  wrap.appendChild(btn);
-});
-
-// Reading progress bar (only on article pages)
-var progressBar = document.getElementById('reading-progress');
-if (progressBar) {
-  window.addEventListener('scroll', function() {
-    var docH = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docH > 0 ? (window.scrollY / docH * 100) : 0;
-    progressBar.style.width = pct + '%';
-  });
-}
-</script>
-<script>
-(function(){var b=document.getElementById("theme-btn");if(!b)return;b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"◑":"◐";b.addEventListener("click",function(){var n=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",n);localStorage.setItem("ku-theme",n);b.textContent=n==="light"?"◑":"◐";});})();
-</script>
-
-<!-- GoatCounter analytics — privacy-friendly, no cookies. Replace YOURCODE with your goatcounter.com site code. -->
-<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>

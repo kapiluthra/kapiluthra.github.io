@@ -21,283 +21,10 @@
 <link rel="sitemap" type="application/xml" href="https://kapiluthra.github.io/sitemap.xml">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0a'/><text x='4' y='24' font-family='monospace' font-size='22' font-weight='bold' fill='%23d4a843'>K</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #090c12; --bg-2: #0d1117; --bg-3: #13191f;
-  --border: #21262d; --border-2: #30363d;
-  --text: #f0ede8; --text-2: #8d96a3; --text-3: #424b57;
-  --amber: #e2b348; --amber-dim: #9b7735; --amber-glow: rgba(226,179,72,0.12);
-  --mono: 'JetBrains Mono', 'Courier New', monospace;
-  --serif: 'Crimson Pro', Georgia, serif;
-}
-html { scroll-behavior: smooth; }
-body { font-family: var(--mono); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.7; min-height: 100vh; -webkit-font-smoothing: antialiased; background-image: radial-gradient(ellipse at 15% 40%, rgba(226,179,72,0.05) 0%, transparent 55%), radial-gradient(ellipse at 85% 10%, rgba(100,160,255,0.03) 0%, transparent 50%); }
-a { color: var(--amber); text-decoration: none; transition: opacity 0.15s; }
-a:hover { opacity: 0.75; }
-body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; z-index: 9999; }
-
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--border); background: rgba(9,12,18,0.95); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 52px; }
-.nav-logo { font-size: 13px; font-weight: 500; color: var(--amber); letter-spacing: 0.02em; }
-.nav-logo span { color: var(--text-2); font-weight: 300; }
-.nav-links { display: flex; gap: 0; list-style: none; }
-.nav-links a { font-size: 12px; color: var(--text-2); padding: 0 1rem; height: 52px; display: flex; align-items: center; border-left: 1px solid transparent; border-right: 1px solid transparent; transition: all 0.15s; letter-spacing: 0.04em; }
-.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg-2); border-color: var(--border); opacity: 1; }
-footer { border-top: 1px solid var(--border); margin-top: 4rem; padding: 1.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-3); }
-footer a { color: var(--text-3); }
-footer a:hover { color: var(--amber); opacity: 1; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.fade-in   { animation: fadeIn 0.5s 0.0s ease both; }
-.fade-in-2 { animation: fadeIn 0.5s 0.12s ease both; }
-.fade-in-3 { animation: fadeIn 0.5s 0.24s ease both; }
-.fade-in-4 { animation: fadeIn 0.5s 0.36s ease both; }
-.fade-in-5 { animation: fadeIn 0.5s 0.48s ease both; }
-
-/* HOME SPECIFIC */
-.home-wrap { max-width: 860px; margin: 0 auto; padding: 0 2.5rem; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 52px; }
-.home-inner { padding: 5rem 0 3rem; }
-
-.prompt-line { font-size: 11px; color: var(--text-3); margin-bottom: 2.5rem; letter-spacing: 0.06em; }
-.prompt-line span { color: var(--amber); }
-
-.home-avatar {
-  width: 88px; height: 88px; border-radius: 50%;
-  border: 2px solid var(--amber-dim);
-  background: var(--bg-3);
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
-  margin-bottom: 2rem;
-  box-shadow: 0 0 0 4px rgba(226,179,72,0.10), 0 0 28px rgba(226,179,72,0.18);
-  transition: box-shadow 0.3s;
-}
-.home-avatar:hover { box-shadow: 0 0 0 5px rgba(226,179,72,0.18), 0 0 36px rgba(226,179,72,0.28); }
-.home-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
-
-.home-name {
-  font-family: var(--mono);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  margin-bottom: 0.6rem;
-  text-shadow: 0 0 40px rgba(240,237,232,0.08);
-}
-.home-name .cursor {
-  display: inline-block;
-  width: 3px; height: 0.85em;
-  background: var(--amber);
-  margin-left: 4px;
-  vertical-align: middle;
-  animation: blink 1s step-end infinite;
-}
-@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-
-.home-role {
-  font-size: 13px;
-  color: var(--amber);
-  font-weight: 400;
-  margin-bottom: 2rem;
-  letter-spacing: 0.04em;
-}
-
-.home-tagline {
-  font-family: var(--serif);
-  font-size: 1rem;
-  color: var(--text-2);
-  line-height: 1.7;
-  margin-bottom: 2rem;
-  font-style: italic;
-  border-left: 2px solid var(--amber);
-  padding-left: 1rem;
-  background: linear-gradient(90deg, rgba(226,179,72,0.04) 0%, transparent 80%);
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
-}
-.home-bullets li {
-  font-size: 13px;
-  color: var(--text-2);
-  padding: 0.22rem 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-.home-bullets li::before { content: '▸'; color: var(--amber); font-size: 11px; margin-top: 3px; flex-shrink: 0; }
-.home-bullets li strong { color: var(--text); font-weight: 500; }
-
-.home-cta { display: flex; gap: 0; flex-wrap: wrap; }
-.cta-btn {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  padding: 0.65rem 1.5rem;
-  border: 1px solid var(--border-2);
-  color: var(--text-2);
-  transition: all 0.15s;
-  cursor: pointer;
-  background: transparent;
-}
-.cta-btn:first-child { border-right: none; }
-.cta-btn:hover { color: var(--text); background: var(--bg-2); border-color: var(--border-2); opacity: 1; }
-.cta-btn.primary { color: var(--amber); border-color: var(--amber-dim); background: rgba(226,179,72,0.04); }
-.cta-btn.primary:hover { background: var(--amber); color: #090c12; border-color: var(--amber); opacity: 1; }
-
-/* STATS ROW */
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  border: 1px solid var(--border);
-  margin-top: 3.5rem;
-  background: linear-gradient(180deg, rgba(226,179,72,0.03) 0%, transparent 100%);
-}
-.stat-cell { padding: 1.25rem 1.5rem; border-right: 1px solid var(--border); border-top: 2px solid transparent; transition: border-color 0.2s, background 0.15s; }
-.stat-cell:last-child { border-right: none; }
-.stat-num { font-size: 1.6rem; font-weight: 700; color: var(--amber); line-height: 1; margin-bottom: 0.25rem; letter-spacing: -0.02em; }
-.stat-label { font-size: 10px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; }
-a.stat-cell { border-top: 2px solid var(--border); }
-a.stat-cell:hover { background: var(--bg-2); opacity: 1; border-top-color: var(--amber-dim); }
-a.stat-cell:hover .stat-num { color: var(--text); text-shadow: 0 0 20px rgba(226,179,72,0.4); }
-
-/* CERT STRIP */
-.cert-strip { display: flex; align-items: center; gap: 0; border: 1px solid var(--border); border-top: none; background: var(--bg-2); overflow: hidden; flex-wrap: wrap; }
-.cert-strip-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-3); padding: 0.65rem 1rem; border-right: 1px solid var(--border); white-space: nowrap; flex-shrink: 0; }
-.cert-badge { font-size: 11px; color: var(--text-2); padding: 0.65rem 1rem; border-right: 1px solid var(--border); white-space: nowrap; display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
-.cert-badge::before { content: '✓'; color: var(--amber); font-size: 10px; }
-.cert-badge:last-child { border-right: none; }
-.cert-credly { font-size: 11px; color: var(--amber-dim); padding: 0.65rem 1rem; margin-left: auto; white-space: nowrap; flex-shrink: 0; }
-.cert-credly:hover { color: var(--amber); opacity: 1; }
-
-/* QUICK NAV GRID */
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  margin-top: 4rem;
-}
-.quick-card {
-  background: var(--bg);
-  padding: 1.5rem;
-  transition: background 0.2s, border-left-color 0.2s, box-shadow 0.2s;
-  display: block;
-  color: var(--text);
-  border-left: 2px solid transparent;
-}
-.quick-card:hover { background: var(--bg-2); opacity: 1; border-left-color: var(--amber-dim); box-shadow: inset 3px 0 12px rgba(226,179,72,0.04); }
-.quick-card-path { font-size: 10px; color: var(--amber); letter-spacing: 0.08em; margin-bottom: 0.4rem; }
-.quick-card-title { font-size: 13px; font-weight: 500; margin-bottom: 0.3rem; }
-.quick-card-desc { font-size: 12px; color: var(--text-2); line-height: 1.5; }
-
-@media (max-width: 640px) {
-  nav { padding: 0 1rem; }
-  .nav-links a { padding: 0 0.6rem; font-size: 11px; }
-  .home-wrap { padding: 0 1.25rem; }
-  .stats-row { grid-template-columns: repeat(3, 1fr); }
-  .quick-grid { grid-template-columns: 1fr; }
-  footer { padding: 1.5rem; }
-}
-/* ── MOBILE NAV ── */
-.nav-hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  margin-right: -6px;
-}
-.nav-hamburger span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--text-2);
-  transition: all 0.2s ease;
-  transform-origin: center;
-}
-.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
-.nav-drawer {
-  display: none;
-  position: fixed;
-  top: 52px;
-  left: 0;
-  right: 0;
-  background: rgba(9,12,18,0.98);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  z-index: 99;
-  padding: 0.5rem 0;
-}
-.nav-drawer.open { display: block; }
-.nav-drawer a {
-  display: block;
-  padding: 0.75rem 1.5rem;
-  font-size: 13px;
-  color: var(--text-2);
-  letter-spacing: 0.04em;
-  border-bottom: 1px solid var(--border);
-  transition: color 0.15s, background 0.15s;
-}
-.nav-drawer a:last-child { border-bottom: none; }
-.nav-drawer a:hover, .nav-drawer a.active { color: var(--amber); background: var(--bg-2); }
-
-/* ── COPY BUTTON ── */
-.codeblock-wrap { position: relative; }
-.copy-btn {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text-3);
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  padding: 2px 8px;
-  cursor: pointer;
-  letter-spacing: 0.06em;
-  transition: all 0.15s;
-  z-index: 2;
-}
-.copy-btn:hover { color: var(--amber); border-color: var(--amber-dim); }
-.copy-btn.copied { color: #4ec97b; border-color: rgba(78,201,123,0.4); }
-
-/* ── READING PROGRESS ── */
-#reading-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  background: var(--amber);
-  width: 0%;
-  z-index: 200;
-  transition: width 0.1s linear;
-}
-
-@media (max-width: 640px) {
-  .nav-links { display: none !important; }
-  .nav-hamburger { display: flex; }
-}
-
-@media (prefers-color-scheme: light) {
-  :root { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-  body { background-image:none !important; }
-  body::before { display:none; }
-}
-html[data-theme="light"] { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-html[data-theme="light"] body { background-image:none !important; }
-html[data-theme="light"] nav { background: rgba(245,242,236,0.95); }
-html[data-theme="light"] .nav-drawer { background: rgba(245,242,236,0.98); }
-html[data-theme="light"] body::before { display:none; }
-html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#21262d;--border-2:#30363d;--text:#f0ede8;--text-2:#8d96a3;--text-3:#424b57;--amber:#e2b348;--amber-dim:#9b7735;--amber-glow:rgba(226,179,72,0.12);--green:#4ec97b;--blue:#5b9cf6;--red:#e06c75; }
-.theme-btn { background:none; border:1px solid var(--border); color:var(--text-2); font-size:13px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.15s; padding:0; flex-shrink:0; line-height:1; }
-.theme-btn:hover { color:var(--amber); border-color:var(--amber-dim); }</style>
-<script>(function(){var t=localStorage.getItem("ku-theme")||"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("ku-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://kapiluthra.github.io/">
 <script type="application/ld+json">
 {
@@ -333,173 +60,123 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
 <body>
 
 <nav>
-  <div class="nav-logo">kapil<span>.uthra</span></div>
+  <a class="nav-logo" href="index.html">Kapil Uthra</a>
   <ul class="nav-links">
-    <li><a href="index.html" class="active">home</a></li>
-    <li><a href="about.html">about</a></li>
-    <li><a href="resume.html">resume</a></li>
-    <li><a href="portfolio.html">portfolio</a></li>
-    <li><a href="blog.html">blog</a></li>
-    <li><a href="contact.html">contact</a></li>
+    <li><a href="rag-series.html">Start here</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="now.html">Now</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
-  <button class="nav-hamburger" id="nav-btn" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+  <button class="nav-hamburger" id="nav-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-drawer" id="nav-drawer">
-  <a href="index.html" class="active">home</a>
-  <a href="about.html">about</a>
-  <a href="resume.html">resume</a>
-  <a href="portfolio.html">portfolio</a>
-  <a href="blog.html">blog</a>
-  <a href="contact.html">contact</a>
+  <a href="rag-series.html">Start here</a>
+  <a href="blog.html">Blog</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Resume</a>
+  <a href="now.html">Now</a>
+  <a href="contact.html">Contact</a>
 </div>
 
-<div class="home-wrap">
-  <div class="home-inner">
+<main class="home">
 
-    <div class="prompt-line fade-in"><span>kapil@portfolio</span>:~$ whoami</div>
-
-    <div class="home-avatar fade-in-2"><img src="kapil.jpg" alt="Kapil Uthra"></div>
-
-    <h1 class="home-name fade-in-2">Kapil Uthra<span class="cursor"></span></h1>
-    <div class="home-role fade-in-3">Solutions Architect — Enterprise ECM &amp; AI</div>
-
-    <div class="home-tagline fade-in-3">Most people building RAG pipelines don't understand ECM.<br>Most ECM architects don't understand RAG. I'm building the bridge.</div>
-
-    <ul class="home-bullets fade-in-3">
-      <li><strong>14 years</strong> architecting OpenText ECM platforms across 6 countries</li>
-      <li>Designed <strong>150M document</strong> migrations into Kubernetes-native Content Server</li>
-      <li>Building <strong>AI/RAG pipelines</strong> on top of enterprise content repositories</li>
-      <li>Presales to go-live: cloud migrations, xECM integrations, partner enablement</li>
-      <li>Currently: Solutions Architect @ <strong>Turnpikes, Denmark</strong></li>
-    </ul>
-
-    <div class="home-cta fade-in-4">
-      <a href="resume.html" class="cta-btn primary">view resume</a>
-      <a href="portfolio.html" class="cta-btn">see portfolio</a>
-      <a href="blog.html" class="cta-btn">read blog</a>
+  <section class="hero">
+    <div>
+      <h1>Kapil Uthra</h1>
+      <p class="hero-role">Solutions Architect, enterprise content &amp; AI · Turnpikes, Denmark</p>
+      <p class="hero-lede">Most people building RAG pipelines don't understand ECM. Most ECM architects don't understand RAG. <em>I'm building the bridge.</em></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="rag-series.html">Start here</a>
+        <a class="btn" href="https://www.linkedin.com/in/kapiluthra" rel="noopener">Follow on LinkedIn</a>
+      </div>
     </div>
+    <div class="hero-photo"><img src="kapil.jpg" alt="Kapil Uthra" width="240" height="240"></div>
+  </section>
 
-    <div class="stats-row fade-in-5">
-      <a href="resume.html#experience" class="stat-cell" style="text-decoration:none;">
-        <div class="stat-num">14</div>
-        <div class="stat-label">Years</div>
-      </a>
-      <a href="about.html" class="stat-cell" style="text-decoration:none;">
-        <div class="stat-num">6</div>
-        <div class="stat-label">Countries</div>
-      </a>
-      <a href="portfolio.html#case-studies" class="stat-cell" style="text-decoration:none;">
-        <div class="stat-num">95%</div>
-        <div class="stat-label">Project success</div>
-      </a>
-    </div>
-
-    <div class="cert-strip fade-in-5">
-      <span class="cert-strip-label">Certified</span>
-      <span class="cert-badge">OT Content Server Administrator</span>
-      <span class="cert-badge">OT Extended ECM for SAP</span>
-      <span class="cert-badge">OT Extended ECM for SuccessFactors</span>
-      <span class="cert-badge">OT Archive Center Administrator</span>
-      <span class="cert-badge">AWS Solutions Architect</span>
-      <span class="cert-badge">AWS Developer</span>
-      <span class="cert-badge">AWS SysOps Administrator</span>
-      <span class="cert-badge">Azure Fundamentals</span>
-      <span class="cert-badge">ITIL 4 Foundation</span>
-      <a href="https://credly.com/users/kapil-uthra" target="_blank" class="cert-credly">View all →</a>
-    </div>
-
-    <div class="quick-grid fade-in-5">
-      <a href="portfolio.html" class="quick-card">
-        <div class="quick-card-path">~/portfolio</div>
-        <div class="quick-card-title">Projects &amp; Work</div>
-        <div class="quick-card-desc">RAG pipelines, migration tools, ECM architecture deep-dives</div>
-      </a>
-      <a href="blog.html" class="quick-card">
-        <div class="quick-card-path">~/blog</div>
-        <div class="quick-card-title">Technical Writing</div>
-        <div class="quick-card-desc">Tutorials, project breakdowns, opinions on enterprise tech</div>
-      </a>
-      <a href="resume.html" class="quick-card">
-        <div class="quick-card-path">~/resume</div>
-        <div class="quick-card-title">Experience &amp; Skills</div>
-        <div class="quick-card-desc">14 years across Turnpikes, OpenText, Accenture, IBM</div>
-      </a>
-      <a href="contact.html" class="quick-card">
-        <div class="quick-card-path">~/contact</div>
-        <div class="quick-card-title">Get in Touch</div>
-        <div class="quick-card-desc">Open to consulting, collaborations, and good conversations</div>
-      </a>
-    </div>
-
+  <div class="facts">
+    <div class="fact"><b>14 years</b><span>architecting OpenText ECM platforms</span></div>
+    <div class="fact"><b>6 countries</b><span>from presales to go-live</span></div>
+    <div class="fact"><b>150M documents</b><span>migrated with zero data loss</span></div>
   </div>
-</div>
+
+  <section class="home-section">
+    <div class="home-section-head"><h2>Latest writing</h2><a href="blog.html">All posts →</a></div>
+    <ul class="post-list">
+      <li><a class="post-row" href="blog-agentic-ecm.html">
+        <span class="post-row-date">June 2026</span>
+        <span><span class="post-row-title">Agentic ECM: When Your AI Decides Which Documents to Fetch</span>
+        <span class="post-row-desc">Single-shot RAG can't answer multi-step enterprise queries. Tool design, guardrails, and three real patterns for letting an LLM reason over your repository.</span></span>
+      </a></li>
+      <li><a class="post-row" href="blog-graphrag-opentext.html">
+        <span class="post-row-date">June 2026</span>
+        <span><span class="post-row-title">GraphRAG on OpenText: Building a Knowledge Graph from Your Content Repository</span>
+        <span class="post-row-desc">Using the relationships already in your ECM structure (containment, authorship, approvals, categories) to answer questions semantic search can't touch.</span></span>
+      </a></li>
+      <li><a class="post-row" href="blog-acl-aware-rag.html">
+        <span class="post-row-date">June 2026</span>
+        <span><span class="post-row-title">ACL-Aware RAG: Why Your Enterprise AI Must Respect Document Permissions</span>
+        <span class="post-row-desc">Naive RAG leaks confidential documents across users. The architecture that fixes it: pre-retrieval filtering with a two-tier permission cache.</span></span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <div class="home-section-head"><h2>Selected work</h2><a href="portfolio.html">Portfolio →</a></div>
+    <div class="card-grid">
+      <a class="card" href="https://github.com/kapiluthra/otcs-rag-demo" rel="noopener">
+        <span class="card-kicker">Open source</span>
+        <h3>OpenText Content Server RAG pipeline</h3>
+        <p>ACL-enforced retrieval, hybrid BM25 + vector search with RRF, parent-child chunking and incremental sync over Content Server.</p>
+        <span class="card-link">github.com/kapiluthra/otcs-rag-demo</span>
+      </a>
+      <a class="card" href="https://github.com/kapiluthra/otcs-ragas-eval" rel="noopener">
+        <span class="card-kicker">Open source</span>
+        <h3>RAGAS evaluation harness</h3>
+        <p>Generates a ground-truth Q&amp;A set from your Content Server corpus, scores your pipeline on faithfulness, relevancy and recall, and writes an HTML report.</p>
+        <span class="card-link">github.com/kapiluthra/otcs-ragas-eval</span>
+      </a>
+      <a class="card" href="portfolio.html#case-studies">
+        <span class="card-kicker">Case study · Belgium</span>
+        <h3>150M-document migration</h3>
+        <p>Lead architect for a move into OpenText Content Server and xECM for Salesforce: 20 parallel streams, checksum-verified, zero data loss, on schedule.</p>
+        <span class="card-link">Read the case study</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="home-section-head"><h2>Certifications</h2><a href="https://credly.com/users/kapil-uthra" rel="noopener">Verify on Credly →</a></div>
+    <div class="certs">
+      <span class="tag">OT Content Server Administrator</span>
+      <span class="tag">OT Extended ECM for SAP</span>
+      <span class="tag">OT Extended ECM for SuccessFactors</span>
+      <span class="tag">OT Archive Center Administrator</span>
+      <span class="tag">AWS Solutions Architect</span>
+      <span class="tag">AWS Developer</span>
+      <span class="tag">AWS SysOps Administrator</span>
+      <span class="tag">Azure Fundamentals</span>
+      <span class="tag">ITIL 4 Foundation</span>
+    </div>
+  </section>
+
+  <div class="follow-cta">
+    <div><h3>Follow along</h3><p>I share what 14 years of enterprise content work taught me, from the basics to AI, on LinkedIn.</p></div>
+    <div class="actions"><a class="btn accent" href="https://www.linkedin.com/in/kapiluthra" rel="noopener">Follow on LinkedIn</a><a class="btn" href="rss.xml">RSS</a></div>
+  </div>
+
+</main>
 
 <footer>
-  <span>$ © 2026 Kapil Uthra</span>
-  <span>
-    <a href="https://linkedin.com/in/kapiluthra" target="_blank">linkedin</a> ·
-    <a href="https://github.com/kapiluthra" target="_blank">github</a> ·
-    <a href="https://credly.com/users/kapil-uthra" target="_blank">credly</a> ·
-    <a href="https://dev.to/kapiluthra" target="_blank">dev.to</a>
-  </span>
+  <span>© 2026 Kapil Uthra · Solutions Architect, Denmark</span>
+  <span class="footer-links"><a href="https://www.linkedin.com/in/kapiluthra" rel="noopener">LinkedIn</a><a href="https://github.com/kapiluthra" rel="noopener">GitHub</a><a href="https://dev.to/kapiluthra" rel="noopener">dev.to</a><a href="rss.xml">RSS</a></span>
 </footer>
 
 
-<script>
-function toggleNav() {
-  var btn = document.getElementById('nav-btn');
-  var drawer = document.getElementById('nav-drawer');
-  btn.classList.toggle('open');
-  drawer.classList.toggle('open');
-}
-document.addEventListener('click', function(e) {
-  var btn = document.getElementById('nav-btn');
-  var drawer = document.getElementById('nav-drawer');
-  if (btn && drawer && !btn.contains(e.target) && !drawer.contains(e.target)) {
-    btn.classList.remove('open');
-    drawer.classList.remove('open');
-  }
-});
-</script>
-
-<script>
-// Copy buttons on codeblocks
-document.querySelectorAll('.codeblock').forEach(function(block) {
-  var wrap = document.createElement('div');
-  wrap.className = 'codeblock-wrap';
-  block.parentNode.insertBefore(wrap, block);
-  wrap.appendChild(block);
-  var btn = document.createElement('button');
-  btn.className = 'copy-btn';
-  btn.textContent = 'copy';
-  btn.onclick = function() {
-    var pre = block.querySelector('pre');
-    var text = pre ? pre.innerText : block.innerText;
-    navigator.clipboard.writeText(text).then(function() {
-      btn.textContent = 'copied!';
-      btn.classList.add('copied');
-      setTimeout(function() { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 2000);
-    });
-  };
-  wrap.appendChild(btn);
-});
-
-// Reading progress bar (only on article pages)
-var progressBar = document.getElementById('reading-progress');
-if (progressBar) {
-  window.addEventListener('scroll', function() {
-    var docH = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docH > 0 ? (window.scrollY / docH * 100) : 0;
-    progressBar.style.width = pct + '%';
-  });
-}
-</script>
-<script>
-(function(){var b=document.getElementById("theme-btn");if(!b)return;b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"◑":"◐";b.addEventListener("click",function(){var n=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",n);localStorage.setItem("ku-theme",n);b.textContent=n==="light"?"◑":"◐";});})();
-</script>
-
-<!-- GoatCounter analytics — privacy-friendly, no cookies. Replace YOURCODE with your goatcounter.com site code. -->
-<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>

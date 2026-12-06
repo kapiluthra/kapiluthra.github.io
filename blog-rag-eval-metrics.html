@@ -10,154 +10,18 @@
 <meta property="og:url" content="https://kapiluthra.github.io/blog-rag-eval-metrics.html">
 <meta property="og:title" content="One Metric to Know If Your OpenText RAG Is Working">
 <meta property="og:description" content="RAG evaluation splits into retrieval and generation. A wrong answer could be either. But if you only measure one thing, measure context precision — and run it per user cohort to catch ACL bugs.">
-<meta property="og:image" content="https://kapiluthra.github.io/og-image.png">
+<meta property="og:image" content="https://kapiluthra.github.io/og/blog-rag-eval-metrics.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One Metric to Know If Your OpenText RAG Is Working">
-<meta name="twitter:image" content="https://kapiluthra.github.io/og-image.png">
+<meta name="twitter:image" content="https://kapiluthra.github.io/og/blog-rag-eval-metrics.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #090c12; --bg-2: #0d1117; --bg-3: #13191f;
-  --border: #21262d; --border-2: #30363d;
-  --text: #f0ede8; --text-2: #8d96a3; --text-3: #424b57;
-  --amber: #e2b348; --amber-dim: #9b7735; --amber-glow: rgba(226,179,72,0.12);
-  --mono: 'JetBrains Mono', 'Courier New', monospace;
-  --serif: 'Crimson Pro', Georgia, serif;
-  --green: #4ec97b; --blue: #5b9cf6; --red: #e06c75;
-}
-html { scroll-behavior: smooth; }
-body { font-family: var(--mono); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; background-image: radial-gradient(ellipse at 15% 40%, rgba(226,179,72,0.05) 0%, transparent 55%), radial-gradient(ellipse at 85% 10%, rgba(100,160,255,0.03) 0%, transparent 50%); }
-a { color: var(--amber); text-decoration: none; transition: opacity 0.15s; }
-a:hover { opacity: 0.75; }
-body::before { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px); pointer-events: none; z-index: 9999; }
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; border-bottom: 1px solid var(--border); background: rgba(9,12,18,0.95); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 52px; }
-.nav-logo { font-size: 13px; font-weight: 500; color: var(--amber); }
-.nav-logo span { color: var(--text-2); font-weight: 300; }
-.nav-links { display: flex; list-style: none; }
-.nav-links a { font-size: 12px; color: var(--text-2); padding: 0 1rem; height: 52px; display: flex; align-items: center; border-left: 1px solid transparent; border-right: 1px solid transparent; transition: all 0.15s; letter-spacing: 0.04em; }
-.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--bg-2); border-color: var(--border); opacity: 1; }
-.article-wrap { max-width: 720px; margin: 0 auto; padding: 88px 2.5rem 6rem; }
-.article-back { font-size: 11px; color: var(--text-3); margin-bottom: 2.5rem; display: flex; align-items: center; gap: 0.5rem; }
-.article-back a { color: var(--text-3); }
-.article-back a:hover { color: var(--amber); opacity: 1; }
-.article-meta { margin-bottom: 2.5rem; }
-.article-category { font-size: 10px; color: var(--amber); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
-.article-title { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; color: var(--text); line-height: 1.2; margin-bottom: 1rem; }
-.article-subtitle { font-family: var(--serif); font-size: 1.1rem; color: var(--text-2); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
-.article-byline { display: flex; align-items: center; gap: 1.5rem; font-size: 11px; color: var(--text-3); padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-.article-byline span { color: var(--text-2); }
-.article-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.75rem; }
-.tag { font-size: 10px; color: var(--text-3); background: var(--bg-3); border: 1px solid var(--border); padding: 2px 8px; letter-spacing: 0.04em; }
-.article-body { padding-top: 2.5rem; }
-.article-body h2 { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--amber); letter-spacing: 0.12em; text-transform: uppercase; margin: 3rem 0 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
-.article-body h2::before { content: '##'; color: var(--text-3); font-weight: 300; }
-.article-body h3 { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text); margin: 2rem 0 0.75rem; }
-.article-body h3::before { content: '### '; color: var(--text-3); font-weight: 300; font-size: 12px; }
-.article-body p { font-family: var(--serif); font-size: 1.05rem; color: var(--text-2); line-height: 1.85; margin-bottom: 1.25rem; }
-.article-body p strong { color: var(--text); font-weight: 600; }
-.article-body p code { font-family: var(--mono); font-size: 12px; background: var(--bg-3); border: 1px solid var(--border-2); padding: 1px 6px; color: var(--green); }
-.article-body ul, .article-body ol { margin: 0.75rem 0 1.25rem 0; }
-.article-body li { font-family: var(--serif); font-size: 1.05rem; color: var(--text-2); line-height: 1.75; padding: 0.15rem 0 0.15rem 1.5rem; position: relative; }
-.article-body li::before { content: '▸'; position: absolute; left: 0; color: var(--amber); font-size: 10px; top: 6px; font-family: var(--mono); }
-.article-body ol { counter-reset: item; }
-.article-body ol li { counter-increment: item; }
-.article-body ol li::before { content: counter(item) '.'; color: var(--amber); font-family: var(--mono); font-size: 11px; top: 5px; }
-.codeblock { background: var(--bg-3); border: 1px solid var(--border-2); border-left: 3px solid var(--amber-dim); padding: 1.25rem 1.5rem; margin: 1.5rem 0; overflow-x: auto; }
-.codeblock-title { font-size: 10px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
-.codeblock pre { font-family: var(--mono); font-size: 12px; line-height: 1.65; color: var(--text-2); white-space: pre; }
-.codeblock .kw { color: var(--blue); }
-.codeblock .str { color: var(--green); }
-.codeblock .cmt { color: var(--text-3); font-style: italic; }
-.codeblock .fn { color: var(--amber); }
-.codeblock .num { color: #e5c07b; }
-.callout { border: 1px solid var(--border-2); background: var(--bg-2); padding: 1.25rem 1.5rem; margin: 1.75rem 0; display: flex; gap: 1rem; }
-.callout-icon { color: var(--amber); flex-shrink: 0; font-size: 14px; margin-top: 2px; }
-.callout p { margin-bottom: 0; font-size: 0.95rem; }
-.callout.warn { border-left: 3px solid #e5a020; }
-.callout.tip { border-left: 3px solid var(--green); }
-.callout.info { border-left: 3px solid var(--blue); }
-.arch-diagram { border: 1px solid var(--border); padding: 2rem; margin: 2rem 0; background: var(--bg-2); }
-.arch-title { font-size: 10px; color: var(--text-3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; text-align: center; }
-.arch-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
-.arch-box { border: 1px solid var(--border-2); padding: 0.6rem 1rem; font-size: 11px; text-align: center; background: var(--bg-3); }
-.arch-box .arch-label { color: var(--text-3); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
-.arch-box .arch-name { color: var(--text); font-weight: 500; }
-.arch-box.highlight .arch-name { color: var(--amber); }
-.arch-box.danger .arch-name { color: var(--red); }
-.arch-arrow { color: var(--text-3); font-size: 16px; }
-.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 1.5rem 0; }
-.compare-cell { background: var(--bg-2); padding: 1rem 1.25rem; }
-.compare-cell h4 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-.compare-cell.bad h4 { color: var(--red); }
-.compare-cell.good h4 { color: var(--green); }
-.compare-cell p { font-family: var(--mono); font-size: 11px; color: var(--text-2); line-height: 1.6; margin-bottom: 0; }
-.metrics-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: var(--mono); font-size: 12px; }
-.metrics-table th { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); border-bottom: 1px solid var(--border-2); padding: 0.6rem 1rem; text-align: left; background: var(--bg-3); }
-.metrics-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-2); vertical-align: top; }
-.metrics-table tr:last-child td { border-bottom: none; }
-.metrics-table td:first-child { color: var(--amber); font-weight: 500; white-space: nowrap; }
-.section-divider { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
-.article-footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); }
-.article-footer h4 { font-size: 10px; color: var(--text-3); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.25rem; }
-.related-posts { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
-.related-post { background: var(--bg); padding: 1.25rem; transition: background 0.15s; display: block; color: var(--text); }
-.related-post:hover { background: var(--bg-2); opacity: 1; }
-.related-post-cat { font-size: 10px; color: var(--amber); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
-.related-post-title { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.4; }
-footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--text-3); margin-top: 2rem; }
-footer a { color: var(--text-3); }
-footer a:hover { color: var(--amber); opacity: 1; }
-#reading-progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--amber); width: 0%; z-index: 200; transition: width 0.1s linear; }
-@media (max-width: 640px) {
-  nav { padding: 0 1rem; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
-  .article-wrap { padding: 76px 1rem 4rem; }
-  .related-posts { grid-template-columns: 1fr; }
-  .compare-grid { grid-template-columns: 1fr; }
-  footer { padding: 1.5rem; }
-  .codeblock { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .codeblock pre { min-width: max-content; }
-  .metrics-table { display: block; overflow-x: auto; }
-}
-.nav-hamburger { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 6px; margin-right: -6px; }
-.nav-hamburger span { display: block; width: 20px; height: 2px; background: var(--text-2); transition: all 0.2s ease; transform-origin: center; }
-.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.nav-drawer { display: none; position: fixed; top: 52px; left: 0; right: 0; background: rgba(9,12,18,0.98); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); z-index: 99; padding: 0.5rem 0; }
-.nav-drawer.open { display: block; }
-.nav-drawer a { display: block; padding: 0.75rem 1.5rem; font-size: 13px; color: var(--text-2); letter-spacing: 0.04em; border-bottom: 1px solid var(--border); transition: color 0.15s, background 0.15s; }
-.nav-drawer a:last-child { border-bottom: none; }
-.nav-drawer a:hover, .nav-drawer a.active { color: var(--amber); background: var(--bg-2); }
-.codeblock-wrap { position: relative; }
-.copy-btn { position: absolute; top: 0.6rem; right: 0.6rem; font-family: var(--mono); font-size: 10px; color: var(--text-3); background: var(--bg-2); border: 1px solid var(--border); padding: 2px 8px; cursor: pointer; letter-spacing: 0.06em; transition: all 0.15s; z-index: 2; }
-.copy-btn:hover { color: var(--amber); border-color: var(--amber-dim); }
-.copy-btn.copied { color: #4ec97b; border-color: rgba(78,201,123,0.4); }
-.share-strip { border: 1px solid var(--border); padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
-.share-strip p { font-size: 12px; color: var(--text-2); font-family: var(--serif); }
-.share-btn { font-family: var(--mono); font-size: 11px; color: var(--text-3); background: var(--bg-2); border: 1px solid var(--border-2); padding: 5px 12px; cursor: pointer; letter-spacing: 0.06em; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
-.share-btn:hover { color: var(--amber); border-color: var(--amber-dim); opacity: 1; }
-@media (prefers-color-scheme: light) {
-  :root { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-  body { background-image:none !important; }
-  body::before { display:none; }
-}
-html[data-theme="light"] { --bg:#f5f2ec;--bg-2:#ede9e0;--bg-3:#e4dfd3;--border:#cdc8bc;--border-2:#b8b2a4;--text:#1c1a16;--text-2:#4a4540;--text-3:#8a847a;--amber:#a06820;--amber-dim:#7a5018;--amber-glow:rgba(160,104,32,0.1);--green:#1d7a3a;--blue:#1a5cb0;--red:#b03030; }
-html[data-theme="light"] body { background-image:none !important; }
-html[data-theme="light"] nav { background: rgba(245,242,236,0.95); }
-html[data-theme="light"] .nav-drawer { background: rgba(245,242,236,0.98); }
-html[data-theme="light"] body::before { display:none; }
-html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#21262d;--border-2:#30363d;--text:#f0ede8;--text-2:#8d96a3;--text-3:#424b57;--amber:#e2b348;--amber-dim:#9b7735;--amber-glow:rgba(226,179,72,0.12);--green:#4ec97b;--blue:#5b9cf6;--red:#e06c75; }
-.theme-btn { background:none; border:1px solid var(--border); color:var(--text-2); font-size:13px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.15s; padding:0; flex-shrink:0; line-height:1; }
-.theme-btn:hover { color:var(--amber); border-color:var(--amber-dim); }
-</style>
-<script>(function(){var t=localStorage.getItem("ku-theme")||"light";document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("ku-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="canonical" href="https://kapiluthra.github.io/blog-rag-eval-metrics.html">
 <script type="application/ld+json">
 {
@@ -165,7 +29,7 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
   "@type": "BlogPosting",
   "headline": "One Metric to Know If Your OpenText RAG Is Working",
   "description": "Most OpenText Content Management RAG pipelines ship with zero evaluation. Here's the one metric that catches the most common failure — and why measuring it per user cohort exposes ACL bugs.",
-  "image": "https://kapiluthra.github.io/og-image.png",
+  "image": "https://kapiluthra.github.io/og/blog-rag-eval-metrics.png",
   "datePublished": "2026-05-01",
   "dateModified": "2026-05-01",
   "author": {
@@ -197,25 +61,27 @@ html[data-theme="dark"] { --bg:#090c12;--bg-2:#0d1117;--bg-3:#13191f;--border:#2
 <div id="reading-progress"></div>
 
 <nav>
-  <div class="nav-logo">kapil<span>.uthra</span></div>
+  <a class="nav-logo" href="index.html">Kapil Uthra</a>
   <ul class="nav-links">
-    <li><a href="index.html">home</a></li>
-    <li><a href="about.html">about</a></li>
-    <li><a href="resume.html">resume</a></li>
-    <li><a href="portfolio.html">portfolio</a></li>
-    <li><a href="blog.html" class="active">blog</a></li>
-    <li><a href="contact.html">contact</a></li>
+    <li><a href="rag-series.html">Start here</a></li>
+    <li><a href="blog.html" class="active" aria-current="page">Blog</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="resume.html">Resume</a></li>
+    <li><a href="now.html">Now</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
-  <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
-  <button class="nav-hamburger" id="nav-btn" onclick="toggleNav()"><span></span><span></span><span></span></button>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme">◐</button>
+  <button class="nav-hamburger" id="nav-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></button>
 </nav>
 <div class="nav-drawer" id="nav-drawer">
-  <a href="index.html">home</a>
-  <a href="about.html">about</a>
-  <a href="resume.html">resume</a>
-  <a href="portfolio.html">portfolio</a>
-  <a href="blog.html" class="active">blog</a>
-  <a href="contact.html">contact</a>
+  <a href="rag-series.html">Start here</a>
+  <a href="blog.html" class="active" aria-current="page">Blog</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Resume</a>
+  <a href="now.html">Now</a>
+  <a href="contact.html">Contact</a>
 </div>
 
 <div class="article-wrap">
@@ -542,6 +408,11 @@ eval_cases = [
       <button class="share-btn" id="copy-link">⧉ Copy link</button>
     </div>
 
+    <div class="follow-cta">
+      <div><h3>Enjoyed this?</h3><p>I write about enterprise content management and AI. Follow along on LinkedIn for the next one.</p></div>
+      <div class="actions"><a class="btn accent" href="https://www.linkedin.com/in/kapiluthra" rel="noopener">Follow on LinkedIn</a><a class="btn" href="rss.xml">RSS</a></div>
+    </div>
+
     <div class="article-footer">
       <h4>Related Reading</h4>
       <div class="related-posts">
@@ -568,73 +439,10 @@ eval_cases = [
 </div>
 
 <footer>
-  <span>$ © 2026 Kapil Uthra</span>
-  <span><a href="https://linkedin.com/in/kapiluthra" target="_blank">linkedin</a> · <a href="https://github.com/kapiluthra" target="_blank">github</a> · <a href="https://dev.to/kapiluthra" target="_blank">dev.to</a></span>
+  <span>© 2026 Kapil Uthra · Solutions Architect, Denmark</span>
+  <span class="footer-links"><a href="https://www.linkedin.com/in/kapiluthra" rel="noopener">LinkedIn</a><a href="https://github.com/kapiluthra" rel="noopener">GitHub</a><a href="https://dev.to/kapiluthra" rel="noopener">dev.to</a><a href="rss.xml">RSS</a></span>
 </footer>
 
-<script>
-function toggleNav() {
-  document.getElementById('nav-btn').classList.toggle('open');
-  document.getElementById('nav-drawer').classList.toggle('open');
-}
-document.addEventListener('click', function(e) {
-  var btn = document.getElementById('nav-btn');
-  var drawer = document.getElementById('nav-drawer');
-  if (btn && drawer && !btn.contains(e.target) && !drawer.contains(e.target)) {
-    btn.classList.remove('open');
-    drawer.classList.remove('open');
-  }
-});
-</script>
-<script>
-window.addEventListener('scroll', function() {
-  var el = document.getElementById('reading-progress');
-  var docH = document.documentElement.scrollHeight - window.innerHeight;
-  el.style.width = docH > 0 ? (window.scrollY / docH * 100) + '%' : '0%';
-});
-(function() {
-  var url = 'https://kapiluthra.github.io/blog-rag-eval-metrics.html';
-  document.getElementById('share-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
-  document.getElementById('copy-link').addEventListener('click', function() {
-    navigator.clipboard.writeText(url).then(function() {
-      var b = document.getElementById('copy-link');
-      b.textContent = '✓ Copied';
-      b.classList.add('copied');
-      setTimeout(function() { b.textContent = '⧉ Copy link'; b.classList.remove('copied'); }, 2000);
-    });
-  });
-})();
-document.querySelectorAll('.codeblock').forEach(function(block) {
-  var wrap = document.createElement('div');
-  wrap.className = 'codeblock-wrap';
-  block.parentNode.insertBefore(wrap, block);
-  wrap.appendChild(block);
-  var btn = document.createElement('button');
-  btn.className = 'copy-btn';
-  btn.textContent = 'copy';
-  btn.addEventListener('click', function() {
-    var code = block.querySelector('pre').innerText;
-    navigator.clipboard.writeText(code).then(function() {
-      btn.textContent = 'copied!';
-      btn.classList.add('copied');
-      setTimeout(function() { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 2000);
-    });
-  });
-  wrap.appendChild(btn);
-});
-var themeBtn = document.getElementById('theme-btn');
-themeBtn.addEventListener('click', function() {
-  var current = document.documentElement.getAttribute('data-theme');
-  var next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('ku-theme', next);
-  themeBtn.textContent = next === 'dark' ? '◐' : '◑';
-});
-var storedTheme = localStorage.getItem('ku-theme') || 'light';
-themeBtn.textContent = storedTheme === 'dark' ? '◐' : '◑';
-</script>
-
-<!-- GoatCounter analytics — privacy-friendly, no cookies. Replace YOURCODE with your goatcounter.com site code. -->
-<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>
